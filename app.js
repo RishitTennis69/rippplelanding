@@ -138,39 +138,6 @@
       nodeSpheres.push(sphere);
     }
 
-    const floatPanels = [];
-    const panelGeometry = new THREE.PlaneBufferGeometry(2.3, 1.3, 1, 1);
-    for (let index = 0; index < 3; index += 1) {
-      const panelMaterial = new THREE.MeshBasicMaterial({
-        color: 0xf4fbfa,
-        transparent: true,
-        opacity: 0.08 - index * 0.015,
-        depthWrite: false,
-      });
-      const panel = new THREE.Mesh(panelGeometry, panelMaterial);
-      panel.position.set(-2.6 + index * 2.35, 1.2 - index * 0.28, -2.6 - index * 0.95);
-      panel.rotation.set(-0.28, -0.16 + index * 0.08, 0.08 - index * 0.05);
-      scene.add(panel);
-      floatPanels.push(panel);
-    }
-
-    const heroCards = [];
-    const heroCardGeometry = new THREE.PlaneBufferGeometry(1.7, 0.96, 1, 1);
-    const heroCardPalette = [0xdffff7, 0xc8f7f0, 0xfef7ea];
-    for (let index = 0; index < 3; index += 1) {
-      const cardMaterial = new THREE.MeshBasicMaterial({
-        color: heroCardPalette[index],
-        transparent: true,
-        opacity: 0.16 - index * 0.02,
-        depthWrite: false,
-      });
-      const card = new THREE.Mesh(heroCardGeometry, cardMaterial);
-      card.position.set(2.9 - index * 1.35, 1.4 - index * 0.32, -1.8 - index * 0.9);
-      card.rotation.set(-0.12, -0.42 + index * 0.12, 0.12 - index * 0.05);
-      scene.add(card);
-      heroCards.push(card);
-    }
-
     function resize() {
       const width = window.innerWidth;
       const height = window.innerHeight;
@@ -208,19 +175,6 @@
         sphere.position.y += (0.28 + lift + nodes * 0.18 - sphere.position.y) * 0.025;
         sphere.material.opacity = 0.26 + nodes * 0.5;
         sphere.scale.setScalar(1 + nodes * 0.75 + Math.sin(t + index) * 0.06);
-      });
-      floatPanels.forEach((panel, index) => {
-        panel.position.y = 1.05 - index * 0.24 + Math.sin(t * 0.42 + index) * 0.12;
-        panel.rotation.y = -0.18 + index * 0.09 + Math.sin(t * 0.25 + index) * 0.05;
-        panel.rotation.z = 0.07 - index * 0.04 + Math.cos(t * 0.36 + index) * 0.03;
-        panel.material.opacity = 0.06 + nodes * 0.08 - index * 0.01;
-      });
-      heroCards.forEach((card, index) => {
-        const sway = Math.sin(t * (0.54 + index * 0.08) + index * 1.3);
-        card.position.x = 2.9 - index * 1.35 + state.pointerX * (0.5 + index * 0.12);
-        card.position.y = 1.4 - index * 0.32 + sway * 0.14 - state.pointerY * (0.28 + index * 0.04);
-        card.rotation.y = -0.42 + index * 0.12 + state.pointerX * 0.24 + sway * 0.04;
-        card.rotation.x = -0.12 + state.pointerY * 0.14;
       });
       camera.position.x += (Math.sin(t * 0.12) * 0.2 + state.pointerX * 0.9 - camera.position.x) * 0.04;
       camera.position.y += (4.3 + Math.sin(t * 0.18) * 0.08 - state.pointerY * 0.45 - camera.position.y) * 0.04;

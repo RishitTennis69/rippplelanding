@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ripple | AI creator outreach for e-commerce brands</title>
+    <meta
+      name="description"
+      content="Ripple scans your store, matches high-trust micro-influencers, recommends deal terms, and drafts personalized outreach."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ocean-asset" aria-hidden="true"></div>
+    <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Ripple home">
+          <span>Ripple</span>
+        </a>
+        <a class="header-cta" href="#scan">Scan my store</a>
+      </header>
+
+      <main id="top">
+        <section class="hero section" aria-labelledby="hero-title">
+          <div class="hero-inner">
+            <p class="eyebrow">AI creator outreach for e-commerce brands</p>
+            <h1 id="hero-title">Find and contact high-trust micro-influencers from one store link.</h1>
+            <p class="hero-copy">
+              Ripple scans your e-commerce store or startup website, matches creators by audience
+              quality and brand fit, recommends deal terms, and drafts personalized outreach.
+            </p>
+
+            <form class="scan-form" id="hero-scan-form" aria-label="Scan your store">
+              <label class="sr-only" for="store-url">Store or website link</label>
+              <input
+                id="store-url"
+                name="store-url"
+                type="url"
+                inputmode="url"
+                placeholder="Paste your store or website link"
+                autocomplete="url"
+              />
+              <button type="submit">
+                <span>Scan my store</span>
+              </button>
+            </form>
+
+            <div class="scan-progress" id="scan-progress" aria-live="polite">
+              <div class="progress-line">
+                <span></span>
+              </div>
+              <div class="progress-steps">
+                <span>Scanning product pages</span>
+                <span>Identifying audience</span>
+                <span>Checking creator categories</span>
+                <span>Estimating deal range</span>
+              </div>
+            </div>
+
+            <p class="proof-line">
+              Built for teams that want authentic creator partnerships, not scripted UGC.
+            </p>
+          </div>
+        </section>
+
+        <section class="problem section" aria-labelledby="problem-title">
+          <div class="section-heading">
+            <p class="eyebrow">The manual mess</p>
+            <h2 id="problem-title">Influencer outreach is still way too manual.</h2>
+            <p>
+              Most teams spend hours finding creators, checking if their audience is real, guessing
+              what deal to offer, and writing messages one by one. Then only a small fraction
+              respond.
+            </p>
+          </div>
+          <div class="workflow-panel refined" aria-label="Manual workflow becomes Ripple workflow">
+            <div class="manual-column">
+              <span class="column-label">Manual outreach</span>
+              <div class="manual-stack">
+                <span>Search TikTok</span>
+                <span>Check comments</span>
+                <span>Guess audience fit</span>
+                <span>Write DMs</span>
+                <span>Track replies</span>
+              </div>
+            </div>
+            <div class="flow-bridge" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="ripple-column">
+              <span class="column-label">Ripple pipeline</span>
+              <div class="pipeline-card">
+                <h3>Ripple handles the flow.</h3>
+                <p>Scan the store, match strong creators, suggest an offer, and draft the outreach.</p>
+                <div class="pipeline-mini">
+                  <span>Store scan</span>
+                  <span>Creator match</span>
+                  <span>Offer suggestion</span>
+                  <span>Draft outreach</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scan section" id="scan" aria-labelledby="scan-title">
+          <div class="section-heading narrow">
+            <p class="eyebrow">Store scan</p>
+            <h2 id="scan-title">Ripple learns your product before it recommends creators.</h2>
+            <p>
+              The scan turns one link into campaign context: product type, likely buyer, price
+              range, audience profile, and first recommended goal.
+            </p>
+          </div>
+
+          <div class="scan-demo glass-panel">
+            <div class="scan-demo-top">
+              <div>
+                <span class="status-dot"></span>
+                <strong id="scan-domain">cleanwave.co</strong>
+              </div>
+              <span class="scan-status">Store scan complete</span>
+            </div>
+            <div class="scan-grid">
+              <article>
+                <span>Detected product</span>
+                <strong id="product-type">Skincare starter kit</strong>
+              </article>
+              <article>
+                <span>Likely buyer</span>
+                <strong id="buyer-profile">Women 18-30, clean beauty</strong>
+              </article>
+              <article>
+                <span>Price range</span>
+                <strong id="price-range">$38-$52</strong>
+              </article>
+              <article>
+                <span>Suggested goal</span>
+                <strong id="campaign-goal">First-purchase conversions</strong>
+              </article>
+            </div>
+            <div class="logic-trail">
+              <span>Store scan</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+              <span>Audience profile</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+              <span>Creator fit</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+              <span>Suggested offer</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="creators section" aria-labelledby="creators-title">
+          <div class="section-heading">
+            <p class="eyebrow">Creator quality</p>
+            <h2 id="creators-title">Find creators with real audience pull.</h2>
+            <p>
+              Ripple looks past follower count and checks engagement quality, comment sentiment,
+              audience trust, content style, and campaign fit.
+            </p>
+          </div>
+
+          <div class="creator-toolbar">
+            <button class="filter-button active" data-filter="all">All matches</button>
+            <button class="filter-button" data-filter="trust">Prioritize high trust</button>
+            <button class="filter-button" data-filter="sentiment">Hide low sentiment</button>
+            <div class="selected-count">
+              <span id="selected-count">0</span>
+              selected
+            </div>
+          </div>
+
+          <div class="creator-grid" id="creator-grid">
+            <article class="creator-card" data-trust="92" data-sentiment="94" data-risk="low">
+              <button class="select-dot" aria-label="Select Maya Chen"></button>
+              <div class="creator-photo c1"></div>
+              <div class="creator-main">
+                <h3>Maya Chen</h3>
+                <p>Clean beauty routines, shelf breakdowns, ingredient explainers.</p>
+              </div>
+              <div class="metrics">
+                <span><strong>42k</strong> followers</span>
+                <span><strong>18.4k</strong> avg views</span>
+              </div>
+              <div class="score-row">
+                <span>Audience trust</span>
+                <strong class="good">92</strong>
+              </div>
+              <div class="score-row">
+                <span>Comment sentiment</span>
+                <strong class="good">94</strong>
+              </div>
+            </article>
+
+            <article class="creator-card" data-trust="86" data-sentiment="88" data-risk="low">
+              <button class="select-dot" aria-label="Select Jordan Vale"></button>
+              <div class="creator-photo c2"></div>
+              <div class="creator-main">
+                <h3>Jordan Vale</h3>
+                <p>Founder finds, product tests, low-production authentic reviews.</p>
+              </div>
+              <div class="metrics">
+                <span><strong>31k</strong> followers</span>
+                <span><strong>12.8k</strong> avg views</span>
+              </div>
+              <div class="score-row">
+                <span>Audience trust</span>
+                <strong class="good">86</strong>
+              </div>
+              <div class="score-row">
+                <span>Comment sentiment</span>
+                <strong class="good">88</strong>
+              </div>
+            </article>
+
+            <article class="creator-card" data-trust="74" data-sentiment="59" data-risk="review">
+              <button class="select-dot" aria-label="Select Sera Moon"></button>
+              <div class="creator-photo c3"></div>
+              <div class="creator-main">
+                <h3>Sera Moon</h3>
+                <p>Fast hauls, discount codes, short-form trend edits.</p>
+              </div>
+              <div class="metrics">
+                <span><strong>49k</strong> followers</span>
+                <span><strong>9.1k</strong> avg views</span>
+              </div>
+              <div class="score-row">
+                <span>Audience trust</span>
+                <strong class="warn">74</strong>
+              </div>
+              <div class="score-row">
+                <span>Comment sentiment</span>
+                <strong class="risk">59</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="deal section" aria-labelledby="deal-title">
+          <div class="section-heading narrow">
+            <p class="eyebrow">Deal strategy</p>
+            <h2 id="deal-title">Know what to offer before you send the pitch.</h2>
+            <p>
+              Adjust a few assumptions and Ripple recommends a deal that is attractive to the
+              creator and still makes sense for your business.
+            </p>
+          </div>
+
+          <div class="deal-demo glass-panel">
+            <div class="sliders">
+              <label>
+                <span>Product price</span>
+                <strong id="price-value">$48</strong>
+                <input id="price-slider" type="range" min="20" max="160" value="48" />
+              </label>
+              <label>
+                <span>Gross margin</span>
+                <strong id="margin-value">62%</strong>
+                <input id="margin-slider" type="range" min="30" max="85" value="62" />
+              </label>
+              <label>
+                <span>Expected views</span>
+                <strong id="views-value">18k</strong>
+                <input id="views-slider" type="range" min="5" max="80" value="18" />
+              </label>
+            </div>
+            <div class="deal-output">
+              <span class="pill">Recommended structure</span>
+              <h3 id="deal-headline">$125 base + $18 CPM bonus</h3>
+              <p id="deal-note">
+                Viable offer: strong creator upside with a protected acquisition range.
+              </p>
+              <div class="water-meter" aria-hidden="true">
+                <span id="water-meter-fill"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="outreach section" aria-labelledby="outreach-title">
+          <div class="section-heading">
+            <p class="eyebrow">Personalized outreach</p>
+            <h2 id="outreach-title">Personalized outreach, written for the creator.</h2>
+            <p>
+              Ripple uses creator style, brand voice, and deal terms to draft messages that feel
+              specific, not spammed.
+            </p>
+          </div>
+
+          <div class="outreach-demo">
+            <aside class="reasoning glass-panel">
+              <h3>Why this pitch works</h3>
+              <div class="trail-item">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Creator style: ingredient explainers</span>
+              </div>
+              <div class="trail-item">
+                <i data-lucide="target" aria-hidden="true"></i>
+                <span>Campaign goal: first purchase conversions</span>
+              </div>
+              <div class="trail-item">
+                <i data-lucide="badge-dollar-sign" aria-hidden="true"></i>
+                <span>Deal terms: base fee plus CPM bonus</span>
+              </div>
+              <div class="tone-row" aria-label="Tone controls">
+                <button class="tone active" data-tone="casual">Casual</button>
+                <button class="tone" data-tone="founder">Founder</button>
+                <button class="tone" data-tone="polished">Polished</button>
+              </div>
+            </aside>
+
+            <article class="message-panel glass-panel">
+              <div class="message-header">
+                <span>Draft to Maya Chen</span>
+                <span class="pill">Needs approval</span>
+              </div>
+              <p id="message-text"></p>
+              <div class="source-tags">
+                <span>from creator style</span>
+                <span>from campaign goal</span>
+                <span>from deal terms</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard section" aria-labelledby="dashboard-title">
+          <div class="section-heading narrow">
+            <p class="eyebrow">Campaign control</p>
+            <h2 id="dashboard-title">Keep outreach organized once it starts.</h2>
+            <p>
+              A compact dashboard keeps selected creators, sent pitches, and active campaigns in
+              view without turning the landing page into a full CRM tour.
+            </p>
+          </div>
+
+          <div class="dashboard-demo glass-panel">
+            <div class="tab-row" role="tablist" aria-label="Dashboard tabs">
+              <button class="tab active" data-tab="discovery" role="tab">Discovery</button>
+              <button class="tab" data-tab="campaigns" role="tab">Campaigns</button>
+              <button class="tab" data-tab="inbox" role="tab">Inbox</button>
+            </div>
+            <div class="dashboard-content" id="dashboard-content"></div>
+          </div>
+        </section>
+
+        <section class="final-cta section" aria-labelledby="final-title">
+          <p class="eyebrow">Start with a free scan</p>
+          <h2 id="final-title">Find your first high-fit creators.</h2>
+          <p>
+            Paste your store link and see how Ripple would scan your business, match creators, and
+            draft outreach.
+          </p>
+          <a class="big-cta" href="#top">
+            <i data-lucide="waves" aria-hidden="true"></i>
+            <span>Scan my store</span>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./assets/vendor/three.r128.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
